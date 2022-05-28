@@ -34,7 +34,7 @@ Note that the software_name and software_version information will be displayed o
 ## Uploading a Station Location
 For a station to appear on the Sondehub-Amateur tracker (as a green dot), 'listener' information needs to be uploaded. To stay on the map, this information should be re-uploaded every ~6 hours.
 
-```
+```python
 uploader.upload_station_position(
     "MYCALL",
     [-34.0, 138.0, 100], # [latitude, longitude, altitude]
@@ -47,7 +47,7 @@ uploader.upload_station_position(
 ## Uploading a Chase-Car Position
 Mobile stations can show up on the tracker as a chase-car using the same function, though adding a `mobile=True` argument.
 The station callsign will automatically have `_chase` appended when shown on the tracker.
-```
+```python
 uploader.upload_station_position(
     "MYCALL",
     [-34.0, 138.0, 100], # [latitude, longitude, altitude]
@@ -58,6 +58,7 @@ uploader.upload_station_position(
 ## Uploading Payload Telemetry
 Telemetry can be queued for upload (the time between uploads set by the upload_rate argument of the Uploader constructor) using the `add_telemetry` function.
 
+The callsign you specified in the Uploader constructor will be included with the telemetry, for display on the tracker. If you provided station information in the constructor then that will also be included.
 
 ### Bare Minimum example
 A basic example of uploading telemetry is as follows:
@@ -70,6 +71,8 @@ uploader.add_telemetry(
     10000 # Altitude
 )
 ```
+
+The telemetry packet will be added to a queue for upload on the next upload cycle (every upload_rate seconds).
 
 ### A note on Time
 `add_telemetry` can accept time in the following formats:
@@ -108,7 +111,8 @@ You can also add on completely custom fields by adding a `extra_fields` paramete
 
 
 ### Listener Metadata
-You can also include listener metadata, indicating the modulation, frequency, Signal-to-noise ratio, and even receive signal strength of the received telemetry:
+You can also include listener metadata, indicating the modulation, frequency, Signal-to-noise ratio, and even receive signal strength of the received telemetry. Again, only provide these if you have them.
+
 ```python
     snr=55.0, # Signal-to-Noise Ratio of the received telemetry, in dB.
     frequency=434.123, # Frequency of the received telemetry, in MHz.
@@ -116,7 +120,16 @@ You can also include listener metadata, indicating the modulation, frequency, Si
     modulation="Test", # Modulation type of the telemetry, e.g. RTTY, Horus Binary, LoRa, WSPR
 ```
 
+### Overriding Uploader Information
+You can also set the uploader information (Callsign, position, etc) on a per-telemetry-packet basis by adding this to the add_telemetry call:
+```
+    uploader_callsign="SOME_OTHER_CALL",
+    uploader_position=[0.15,0.15,0] # Latitude, Longitude, Altitude
+```
 
+This may be useful if uploading telemetry received via some other means, e.g. WSPRnet.
+
+Note that you can only specify one callsign - if you want to indicate that a telemetry packet has been received by multiple stations, then you will need to call add_telemetry multiple times with different uploader_callsign values.
 
 # Shutting down the Uploader
 ```python
