@@ -56,6 +56,66 @@ uploader.upload_station_position(
 ``` 
 
 ## Uploading Payload Telemetry
+Telemetry can be queued for upload (the time between uploads set by the upload_rate argument of the Uploader constructor) using the `add_telemetry` function.
+
+
+### Bare Minimum example
+A basic example of uploading telemetry is as follows:
+```python
+uploader.add_telemetry(
+    "MYBALLOON", # Your payload callsign
+    "2022-05-28T00:01:02Z", # Time
+    -34.0, # Latitude
+    138.0, # Longitude
+    10000 # Altitude
+)
+```
+
+### A note on Time
+`add_telemetry` can accept time in the following formats:
+* A datetime object (e.g. datetime.datetime.utcnow() )
+* A string, in any format that python-dateutil's ['parse' function](https://dateutil.readthedocs.io/en/stable/parser.html) can parse. 
+
+If providing time as a string, and no date part is provided (e.g. "HH:MM:SS" format), it will be combined with the current local date. If the time is close to a UTC day boundary (00:00Z), the local time is checked to set the appropriate day (refer this function - TODO: LINK TO FIX_DATETIME). 
+
+All times are assumed to be in UTC.
+
+### Uploading with additional fields.
+The add_telemetry function also accepts a selection of common telemetry fields. These are all optional - only provide what you have! An example using these is as follows:
+```python
+uploader.add_telemetry(
+    "MYBALLOON", # Your payload callsign
+    "2022-05-28T00:01:02Z", # Time - as either a datetime object or a string, e.g. "00:01:02"
+    -34.0, # Latitude
+    138.0, # Longitude
+    10000, # Altitude
+    frame=123, # Frame counter (e.g. packet number)
+    sats=10, # Number of GNSS satellites in use 
+    batt=3.14159, # Battery voltage (Volts)
+    temp=-42.0, # Payload Temperature (˚C)
+    pressure=1001.23, # Pressure (hPa)
+    humidity=99, # Humidity (%)
+    vel_v=-42.0, # Vertical Velocity (m/s)
+    vel_h=100.0, # Horizontal Velocity (m/s)
+    heading=359.0 # Heading (degrees True)
+)
+```
+
+You can also add on completely custom fields by adding a `extra_fields` parameter, containing a dictionary of fields:
+```python
+    extra_fields={"my_field_1":5, "my_field_2":"foo", "my_field_3":-123.456},
+```
+
+
+### Listener Metadata
+You can also include listener metadata, indicating the modulation, frequency, Signal-to-noise ratio, and even receive signal strength of the received telemetry:
+```python
+    snr=55.0, # Signal-to-Noise Ratio of the received telemetry, in dB.
+    frequency=434.123, # Frequency of the received telemetry, in MHz.
+    rssi=-123.0, # Received Signal Strength, in dBm
+    modulation="Test", # Modulation type of the telemetry, e.g. RTTY, Horus Binary, LoRa, WSPR
+```
+
 
 
 # Shutting down the Uploader
