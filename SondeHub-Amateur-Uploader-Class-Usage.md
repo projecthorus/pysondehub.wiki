@@ -1,3 +1,10 @@
+## Getting pySondeHub
+pySondeHub can be installed via the pip package manager as follows:
+
+```
+pip install sondehub
+```
+
 ## Initialising the Uploader
 
 Import the Uploader class:
@@ -42,7 +49,6 @@ uploader.upload_station_position(
     uploader_antenna="My antenna Information" # Antenna information - Optional
 )
 ``` 
-
 
 ## Uploading a Chase-Car Position
 Mobile stations can show up on the tracker as a chase-car using the same function, though adding a `mobile=True` argument.
