@@ -32,10 +32,28 @@ developer_mode (bool) - Enable Developer mode - If set to True, data uploaded to
 Note that the software_name and software_version information will be displayed on the Sondehub-Amateur tracker on station icons.
 
 ## Uploading a Station Location
+For a station to appear on the Sondehub-Amateur tracker (as a green dot), 'listener' information needs to be uploaded. To stay on the map, this information should be re-uploaded every ~6 hours.
+
+```
+uploader.upload_station_position(
+    "MYCALL",
+    [-34.0, 138.0, 100], # [latitude, longitude, altitude]
+    uploader_radio="My Radio Information", # Radio information - Optional
+    uploader_antenna="My antenna Information" # Antenna information - Optional
+)
+``` 
 
 
 ## Uploading a Chase-Car Position
-
+Mobile stations can show up on the tracker as a chase-car using the same function, though adding a `mobile=True` argument.
+The station callsign will automatically have `_chase` appended when shown on the tracker.
+```
+uploader.upload_station_position(
+    "MYCALL",
+    [-34.0, 138.0, 100], # [latitude, longitude, altitude]
+    mobile=True
+)
+``` 
 
 ## Uploading Payload Telemetry
 
