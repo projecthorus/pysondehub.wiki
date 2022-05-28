@@ -1,5 +1,4 @@
-
-# Initialising the Uploader
+## Initialising the Uploader
 
 Import the Uploader class:
 ```python
@@ -32,13 +31,13 @@ developer_mode (bool) - Enable Developer mode - If set to True, data uploaded to
 ```
 Note that the software_name and software_version information will be displayed on the Sondehub-Amateur tracker on station icons.
 
-# Uploading a Station Location
+## Uploading a Station Location
 
 
-# Uploading a Chase-Car Position
+## Uploading a Chase-Car Position
 
 
-# Uploading Payload Telemetry
+## Uploading Payload Telemetry
 
 
 # Shutting down the Uploader
