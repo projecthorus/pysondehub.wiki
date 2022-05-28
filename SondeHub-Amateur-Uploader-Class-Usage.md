@@ -80,6 +80,8 @@ uploader.add_telemetry(
 
 The telemetry packet will be added to a queue for upload on the next upload cycle (every upload_rate seconds).
 
+Note: If both latitude and longitude are set to 0, the packet will be discarded.
+
 ### A note on Time
 `add_telemetry` can accept time in the following formats:
 * A datetime object (e.g. datetime.datetime.utcnow() )
@@ -115,6 +117,7 @@ You can also add on completely custom fields by adding a `extra_fields` paramete
     extra_fields={"my_field_1":5, "my_field_2":"foo", "my_field_3":-123.456},
 ```
 
+Note: If the 'sats' field has been provided and is 0, the packet will be discarded. (This is an attempt to drop bogus positions from getting through to the tracker).
 
 ### Listener Metadata
 You can also include listener metadata, indicating the modulation, frequency, Signal-to-noise ratio, and even receive signal strength of the received telemetry. Again, only provide these if you have them.
