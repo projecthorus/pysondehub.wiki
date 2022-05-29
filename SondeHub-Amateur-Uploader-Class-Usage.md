@@ -140,7 +140,16 @@ This may be useful if uploading telemetry received via some other means, e.g. WS
 
 Note that you can only specify one callsign - if you want to indicate that a telemetry packet has been received by multiple stations, then you will need to call add_telemetry multiple times with different uploader_callsign values.
 
-# Shutting down the Uploader
+## Shutting down the Uploader
 ```python
 uploader.close()
 ```
+
+## Examples of uploaded data
+To see some examples of what is uploaded to the SondeHub-Amateur API, you can run a test script as follows:
+
+```
+python -m sondehub.amateur
+```
+
+This will output a large amount of debug information showing the packets that were generated, and what is uploaded.
