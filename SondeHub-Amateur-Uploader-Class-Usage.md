@@ -87,7 +87,7 @@ Note: If both latitude and longitude are set to 0, the packet will be discarded.
 * A datetime object (e.g. datetime.datetime.utcnow() )
 * A string, in any format that python-dateutil's ['parse' function](https://dateutil.readthedocs.io/en/stable/parser.html) can parse. 
 
-If providing time as a string, and no date part is provided (e.g. "HH:MM:SS" format), it will be combined with the current local date. If the time is close to a UTC day boundary (00:00Z), the local time is checked to set the appropriate day (refer this function - TODO: LINK TO FIX_DATETIME). 
+If providing time as a string, and no date part is provided (e.g. "HH:MM:SS" format), it will be combined with the current local date. If the time is close to a UTC day boundary (00:00Z), the local time is checked to set the appropriate day (refer [this function](https://github.com/projecthorus/pysondehub/blob/main/sondehub/amateur.py#L27)). 
 
 All times are assumed to be in UTC.
 
