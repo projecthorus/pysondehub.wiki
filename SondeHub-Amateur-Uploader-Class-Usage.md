@@ -152,4 +152,25 @@ To see some examples of what is uploaded to the SondeHub-Amateur API, you can ru
 python -m sondehub.amateur
 ```
 
-This will output a large amount of debug information showing the packets that were generated, and what is uploaded.
+This will output a large amount of debug information showing the packets that were generated, and what is uploaded:
+```
+2022-08-19 07:09:33,995 INFO:Sondehub Amateur Uploader - Started Sondehub Amateur Uploader Thread.
+2022-08-19 07:09:33,995 DEBUG:Sondehub Amateur Uploader - Generated Station Position Packet: {'software_name': 'pysondehub', 'software_version': '0.3.0', 'uploader_callsign': 'N0CALL-DEV-TESTING', 'uploader_position': [0.1, 0.1, 0], 'uploader_radio': 'Testing pysondehub radio', 'uploader_antenna': 'Testing pysondehub antenna', 'uploader_contact_email': '', 'mobile': False, 'dev': True}
+2022-08-19 07:09:34,046 DEBUG:Starting new HTTPS connection (1): api.v2.sondehub.org:443
+2022-08-19 07:09:34,994 DEBUG:https://api.v2.sondehub.org:443 "PUT /amateur/listeners HTTP/1.1" 200 15
+2022-08-19 07:09:35,000 INFO:Sondehub Amateur Uploader - Uploaded station information to Sondehub.
+2022-08-19 07:09:35,000 DEBUG:Sondehub Amateur Uploader - Generated Station Position Packet: {'software_name': 'pysondehub', 'software_version': '0.3.0', 'uploader_callsign': 'N0CALL-DEV2-TESTING', 'uploader_position': [-0.1, -0.1, 0.0], 'uploader_radio': '', 'uploader_antenna': '', 'uploader_contact_email': '', 'mobile': True, 'dev': True}
+2022-08-19 07:09:35,008 DEBUG:Starting new HTTPS connection (1): api.v2.sondehub.org:443
+2022-08-19 07:09:36,071 DEBUG:https://api.v2.sondehub.org:443 "PUT /amateur/listeners HTTP/1.1" 200 15
+2022-08-19 07:09:36,074 INFO:Sondehub Amateur Uploader - Uploaded station information to Sondehub.
+2022-08-19 07:09:36,077 DEBUG:Sondehub Amateur Uploader - Generated Packet: {'dev': True, 'payload_callsign': 'VK5QI-DEV-TEST', 'datetime': '2022-08-18T21:39:36.000000Z', 'lat': -0.1, 'lon': 0.1, 'alt': 10000.0, 'time_received': '2022-08-18T21:39:36.077662Z', 'frame': 123, 'sats': 10, 'batt': 3.14159, 'temp': -42.0, 'humdity': 99.0, 'pressure': 1001.23, 'vel_v': -42.0, 'vel_h': 100.0, 'heading': 359.0, 'modulation': 'Test', 'snr': 55.0, 'frequency': 434.123, 'rssi': -123.0, 'uploader_callsign': 'N0CALL-DEV2-TESTING', 'uploader_position': [0.15, 0.15, 0], 'my_field_1': 5, 'my_field_2': 'foo', 'my_field_3': -123.456}
+2022-08-19 07:09:38,014 DEBUG:Sondehub Amateur Uploader - Generated Packet: b'[{"dev": true, "payload_callsign": "VK5QI-DEV-TEST", "datetime": "2022-08-18T21:39:36.000000Z", "lat": -0.1, "lon": 0.1, "alt": 10000.0, "time_received": "2022-08-18T21:39:36.077662Z", "frame": 123, "sats": 10, "batt": 3.14159, "temp": -42.0, "humdity": 99.0, "pressure": 1001.23, "vel_v": -42.0, "vel_h": 100.0, "heading": 359.0, "modulation": "Test", "snr": 55.0, "frequency": 434.123, "rssi": -123.0, "uploader_callsign": "N0CALL-DEV2-TESTING", "uploader_position": [0.15, 0.15, 0], "my_field_1": 5, "my_field_2": "foo", "my_field_3": -123.456}]'
+2022-08-19 07:09:38,014 DEBUG:Sondehub Amateur Uploader - Pre-compression: 548 bytes, post: 334 bytes. 60.9 % compression ratio, in 0.0 s
+2022-08-19 07:09:38,015 DEBUG:Sondehub Amateur Uploader - Upload Headers: {'User-Agent': 'pysondehub-0.3.0', 'Content-Encoding': 'gzip', 'Content-Type': 'application/json', 'Date': 'Thu, 18 Aug 2022 21:39:38 GMT'}
+2022-08-19 07:09:38,021 DEBUG:Starting new HTTPS connection (1): api.v2.sondehub.org:443
+2022-08-19 07:09:38,829 DEBUG:https://api.v2.sondehub.org:443 "PUT /amateur/telemetry HTTP/1.1" 202 803
+2022-08-19 07:09:38,834 ERROR:Sondehub Amateur Uploader - Error uploading to Sondehub Amateur. Status Code: 202 {"message": "some or all payloads could not be processed", "errors": [{"error_message": "All checks passed however payload contained dev flag so will not be uploaded to the database", "payload": {"dev": true, "payload_callsign": "VK5QI-DEV-TEST", "datetime": "2022-08-18T21:39:36.000000Z", "lat": -0.1, "lon": 0.1, "alt": 10000.0, "time_received": "2022-08-18T21:39:36.077662Z", "frame": 123, "sats": 10, "batt": 3.14159, "temp": -42.0, "humdity": 99.0, "pressure": 1001.23, "vel_v": -42.0, "vel_h": 100.0, "heading": 359.0, "modulation": "Test", "snr": 55.0, "frequency": 434.123, "rssi": -123.0, "uploader_callsign": "N0CALL-DEV2-TESTING", "uploader_position": [0.15, 0.15, 0], "my_field_1": 5, "my_field_2": "foo", "my_field_3": -123.456, "user-agent": "Amazon CloudFront", "position": "-0.1,0.1"}}]}.
+2022-08-19 07:09:38,834 ERROR:Sondehub Amateur Uploader - Upload failed after 0 retries
+2022-08-19 07:09:41,846 INFO:Sondehub Amateur Uploader - Stopped Sondehub Amateur Uploader Thread.
+```
+Note that the errors here are because we use the 'dev' flag for this example, which stops the packets from being stored into the database.
