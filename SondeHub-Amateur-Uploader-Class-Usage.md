@@ -40,6 +40,7 @@ Note that the software_name and software_version information will be displayed o
 
 ## Uploading a Station Location
 For a station to appear on the Sondehub-Amateur tracker (as a green dot), 'listener' information needs to be uploaded. To stay on the map, this information should be re-uploaded every ~6 hours.
+Note that you don't *need* to upload a station position for payload telemetry to show up on the map. If you are uploading telemetry from another receiving network like APRS or WSPR, it's probably best to not upload station positions.
 
 ```python
 uploader.upload_station_position(
