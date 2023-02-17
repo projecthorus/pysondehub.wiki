@@ -17,7 +17,7 @@ Instantiate an Uploader object:
 uploader = Uploader("MYCALL")
 ```
 
-When instantiating, you can also provide uploader position and station information. This is added to the uploaded telemetry packets.
+When instantiating, you can also provide uploader position and station information. This is added to the uploaded telemetry packets. If you are going to be uploading telemetry relayed from other sources (e.g. WSPR or APRS-IS), then it's best to not include the position/radio/antenna information.
 ```python
 uploader = Uploader(
     "MYCALL",
