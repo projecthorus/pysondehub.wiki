@@ -142,9 +142,12 @@ This may be useful if uploading telemetry received via some other means, e.g. WS
 Note that you can only specify one callsign - if you want to indicate that a telemetry packet has been received by multiple stations, then you will need to call add_telemetry multiple times with different uploader_callsign values.
 
 ## Shutting down the Uploader
+When your uploading software is finished, you can close the uploader class by running:
 ```python
 uploader.close()
 ```
+
+NOTE: Telemetry packets are not uploaded immediately, but instead are queued for upload at regular (default is every 2 seconds) intervals. You should not close the uploader immediately after adding a telemetry packet, but instead either wait before closing it, or just keep it open.
 
 ## Examples of uploaded data
 To see some examples of what is uploaded to the SondeHub-Amateur API, you can run a test script as follows:
